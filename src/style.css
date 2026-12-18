@@ -1,0 +1,228 @@
+:root {
+  color-scheme: light;
+  --ink: #1c1c1e;
+  --glass: rgba(255, 255, 255, 0.34);
+  --glass-strong: rgba(255, 255, 255, 0.72);
+  --line: rgba(255, 255, 255, 0.55);
+  --shadow: 0 10px 28px rgba(40, 36, 30, 0.12);
+  --safe-t: env(safe-area-inset-top);
+  --safe-b: env(safe-area-inset-bottom);
+  --safe-l: env(safe-area-inset-left);
+  --safe-r: env(safe-area-inset-right);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  height: 100dvh;
+  min-height: -webkit-fill-available;
+  background: #e6e1d8;
+  overflow: hidden;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  touch-action: none;
+  overscroll-behavior: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+}
+
+#view {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  display: block;
+  touch-action: none;
+}
+
+#hud {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.topbar {
+  position: absolute;
+  top: calc(10px + var(--safe-t));
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.seg {
+  pointer-events: auto;
+  display: flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--glass);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+}
+
+.seg button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: 600 15px/1.1 inherit;
+  padding: 10px 18px;
+  border-radius: 999px;
+  min-height: 40px;
+}
+
+.seg button[aria-selected="true"] {
+  background: var(--glass-strong);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+#hint {
+  position: absolute;
+  top: calc(64px + var(--safe-t));
+  left: 16px;
+  right: 16px;
+  margin: 0;
+  text-align: center;
+  color: rgba(28, 28, 30, 0.72);
+  font-size: 13px;
+  letter-spacing: -0.01em;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4);
+  transition: opacity 0.6s ease;
+}
+
+#hint.hide { opacity: 0; }
+
+#stick {
+  position: absolute;
+  left: calc(16px + var(--safe-l));
+  bottom: calc(18px + var(--safe-b));
+  width: 118px;
+  height: 118px;
+  border-radius: 50%;
+  background: var(--glass);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(16px) saturate(1.3);
+  -webkit-backdrop-filter: blur(16px) saturate(1.3);
+}
+
+#knob {
+  position: absolute;
+  left: 33px;
+  top: 33px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.86);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+#actions {
+  position: absolute;
+  right: calc(12px + var(--safe-r));
+  bottom: calc(14px + var(--safe-b));
+  width: min(196px, 46vw);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+#actions button {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: var(--glass);
+  color: var(--ink);
+  font: 600 14px/1.1 inherit;
+  border-radius: 16px;
+  min-height: 52px;
+  padding: 0 10px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(16px) saturate(1.35);
+  -webkit-backdrop-filter: blur(16px) saturate(1.35);
+}
+
+#actions button[aria-pressed="true"],
+#context:not([hidden]) {
+  background: var(--glass-strong);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+#context {
+  width: 100%;
+}
+
+#boot {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 28px 22px;
+  text-align: center;
+  background: #e7e2da;
+  color: #3a342c;
+  transition: opacity 0.45s ease;
+}
+
+#boot-title {
+  margin: 0;
+  max-width: 16em;
+  font-size: 26px;
+  font-weight: 560;
+  letter-spacing: 0.02em;
+}
+
+#boot-detail {
+  margin: 0;
+  max-width: 22rem;
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 450;
+  letter-spacing: 0;
+  color: #5c564e;
+  overflow-wrap: anywhere;
+}
+
+#boot-retry {
+  pointer-events: auto;
+  margin-top: 4px;
+  border: 0;
+  border-radius: 999px;
+  padding: 12px 22px;
+  background: rgba(255, 255, 255, 0.78);
+  color: #1c1c1e;
+  font: inherit;
+  font-size: 16px;
+}
+
+#boot.gone {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  #hint { display: none; }
+  #stick { width: 96px; height: 96px; }
+  #knob { width: 44px; height: 44px; left: 26px; top: 26px; }
+  #actions button { min-height: 44px; font-size: 13px; }
+}

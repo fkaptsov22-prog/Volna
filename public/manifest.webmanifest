@@ -1,0 +1,15 @@
+{
+  "name": "Студия",
+  "short_name": "Студия",
+  "description": "Светлая минималистичная студия — 3D прогулка",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#e6e1d8",
+  "theme_color": "#e6e1d8",
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

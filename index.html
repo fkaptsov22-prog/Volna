@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Студия" />
+    <meta name="theme-color" content="#e6e1d8" />
+    <meta name="description" content="Светлая студия — 3D прогулка на iPhone" />
+    <title>Студия</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <link rel="icon" href="./icons/icon-192.png" />
+  </head>
+  <body>
+    <canvas id="view"></canvas>
+    <div id="hud">
+      <div class="topbar">
+        <div class="seg" id="switcher" role="tablist" aria-label="Персонаж">
+          <button type="button" data-act="girl" role="tab" aria-selected="true">Девушка</button>
+          <button type="button" data-act="guy" role="tab" aria-selected="false">Парень</button>
+        </div>
+      </div>
+      <p id="hint">Стик или WASD — движение, справа или мышь — камера</p>
+      <div id="stick" aria-hidden="true"><div id="knob"></div></div>
+      <div id="actions">
+        <button type="button" id="context" data-act="interact" hidden></button>
+        <div class="grid">
+          <button type="button" data-act="jump">Прыжок</button>
+          <button type="button" data-act="run" aria-pressed="false">Бег</button>
+          <button type="button" data-act="crouch" aria-pressed="false">Присесть</button>
+          <button type="button" data-act="lie" aria-pressed="false">Лечь</button>
+        </div>
+      </div>
+    </div>
+    <div id="boot">
+      <p id="boot-title">Студия</p>
+      <p id="boot-detail" hidden></p>
+      <button type="button" id="boot-retry" hidden>Повторить</button>
+    </div>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>
